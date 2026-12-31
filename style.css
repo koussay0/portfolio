@@ -57,3 +57,11 @@ body.dark{--bg:#162522;--paper:#21342f;--ink:#f0f2e7;--muted:#b5c3b7;--line:#405
 .certificate-intro{color:var(--muted);font-size:17px;line-height:1.5;margin-bottom:22px}
 .certificate-icon{width:42px;height:42px;border-radius:12px;background:var(--accent);color:#172a2b;display:grid;place-items:center;font-size:30px}
 .certificate-card{min-height:165px}
+.interests{padding-bottom:10px}
+.interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.interest-card{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:24px;display:flex;flex-direction:column;gap:12px}
+.interest-card h3{font-size:26px;letter-spacing:-1px}
+.interest-card p{color:var(--muted);line-height:1.55;max-width:520px}
+.interest-card a{font-size:14px;font-weight:650;margin-top:auto;padding-top:6px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){nav{gap:18px}}
+@media(max-width:650px){nav.open{flex-wrap:wrap;gap:16px;justify-content:center}.interest-grid{grid-template-columns:1fr}.interests{padding-bottom:0}}
