@@ -34,7 +34,7 @@ function renderActivities(category="All") {
   activities.filter(a=>category==="All"||a[1]===category).forEach(([title,group,date,description,source,url])=>{
     const item=document.createElement("article");
     item.className="activity-card";
-    item.innerHTML=`<div class="card-meta">${group}${date?" · "+date:""}</div><h3>${title}</h3><p>${description}</p>`;
+    item.innerHTML=`<div class="card-meta">${t(group)}${date?" · "+localDate(date):""}</div><h3>${t(title)}</h3><p>${t(description)}</p>`;
     grid.append(item);
   });
 }
@@ -65,9 +65,9 @@ function renderCertificates(category="All") {
     const card=document.createElement("article");
     card.className="activity-card certificate-card";
     const base=file?"assets/certificates/"+file:"";
-    card.innerHTML=`${file?`<button class="certificate-preview" type="button" aria-label="Enlarge ${title} document"><img loading="lazy" src="${base}.jpg" alt="Preview of ${title}"></button>`:`<div class="certificate-placeholder" aria-hidden="true">✧</div>`}
-      <div class="card-meta">${type}${year?" · "+year:""}</div><h3>${title}</h3><p>${issuer}</p>
-      ${file?`<button class="certificate-view" type="button">View document ↗</button>`:`<p class="certificate-unavailable">Preview not available</p>`}`;
+    card.innerHTML=`${file?`<button class="certificate-preview" type="button" aria-label="${t("Enlarge document")} : ${title}"><img loading="lazy" src="${base}.jpg" alt="${t("Preview of")} ${title}"></button>`:`<div class="certificate-placeholder" aria-hidden="true">✧</div>`}
+      <div class="card-meta">${t(type)}${year?" · "+localDate(year):""}</div><h3>${t(title)}</h3><p>${t(issuer)}</p>
+      ${file?`<button class="certificate-view" type="button">${t("View document")} ↗</button>`:`<p class="certificate-unavailable">${t("Preview not available")}</p>`}`;
     if(file){
       card.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>openCertificate(title,issuer,year,base)));
     }
@@ -75,10 +75,10 @@ function renderCertificates(category="All") {
   });
 }
 function openCertificate(title,issuer,year,base){
-  document.getElementById("certificate-dialog-title").textContent=title;
-  document.getElementById("certificate-dialog-meta").textContent=[issuer,year].filter(Boolean).join(" · ");
+  document.getElementById("certificate-dialog-title").textContent=t(title);
+  document.getElementById("certificate-dialog-meta").textContent=[t(issuer),localDate(year)].filter(Boolean).join(" · ");
   const image=document.getElementById("certificate-dialog-image");
-  image.src=base+".jpg";image.alt="Preview of "+title;
+  image.src=base+".jpg";image.alt=t("Preview of")+" "+title;
   document.getElementById("certificate-pdf").href=base+".pdf";
   document.getElementById("certificate-download").href=base+".pdf";
   document.getElementById("certificate-dialog").showModal();

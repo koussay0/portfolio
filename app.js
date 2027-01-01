@@ -49,23 +49,24 @@ function renderProjects(category="All") {
   projects.forEach((p,i)=>{
     if(category!=="All" && p.category!==category)return;
     const card=document.createElement("button");card.className="card";
-    card.innerHTML=`<div class="card-art">${artwork(p.art)}<span class="card-number">P / ${String(i+1).padStart(2,"0")}</span></div><div class="card-body"><div class="card-meta">${p.category}</div><h3>${p.name}</h3><p>${p.summary}</p><div class="card-foot"><span>${p.tech.slice(0,2).join(" · ")}</span><span>↗</span></div></div>`;
+    card.innerHTML=`<div class="card-art">${artwork(p.art)}<span class="card-number">P / ${String(i+1).padStart(2,"0")}</span></div><div class="card-body"><div class="card-meta">${t(p.category)}</div><h3>${t(p.name)}</h3><p>${t(p.summary)}</p><div class="card-foot"><span>${p.tech.slice(0,2).map(t).join(" · ")}</span><span>↗</span></div></div>`;
     card.addEventListener("click",()=>openProject(i));$("projects").append(card);
   });
 }
 function filters(id,items,selected,callback) {
+  filterStates.set(id,{items,selected,callback});
   $(id).innerHTML="";
-  items.forEach(item=>{const b=document.createElement("button");b.className="filter";b.textContent=item;b.setAttribute("aria-pressed",String(item===selected));b.onclick=()=>{[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));callback(item)};$(id).append(b)});
+  items.forEach(item=>{const b=document.createElement("button");b.className="filter";b.textContent=t(item);b.setAttribute("aria-pressed",String(item===selected));b.onclick=()=>{filterStates.get(id).selected=item;[...$(id).children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));callback(item)};$(id).append(b)});
 }
 function openProject(i) {
   const p=projects[i];
-  $("detail-content").innerHTML=`<div class="card-meta">${p.category} / PROJECT ${i+1}</div><h2>${p.name}</h2><p>${p.detail}</p><div class="tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join("")}</div>${p.url?`<p><a class="secondary" href="${p.url}" target="_blank" rel="noopener noreferrer">Visit project ↗</a></p>`:""}`;
+  $("detail-content").innerHTML=`<div class="card-meta">${t(p.category)} / ${t("PROJECT")} ${i+1}</div><h2>${t(p.name)}</h2><p>${t(p.detail)}</p><div class="tags">${p.tech.map(tech=>`<span class="tag">${t(tech)}</span>`).join("")}</div>${p.url?`<p><a class="secondary" href="${p.url}" target="_blank" rel="noopener noreferrer">${t("Visit project")} ↗</a></p>`:""}`;
   $("detail").showModal();
 }
 $("close").onclick=()=>$("detail").close();
 $("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close()});
 function renderJourney(category) {
-  $("timeline").innerHTML=journey[category].map(([date,title,desc])=>`<article class="entry"><div class="date">${date}</div><div><h3>${title}</h3><p>${desc}</p></div></article>`).join("");
+  $("timeline").innerHTML=journey[category].map(([date,title,desc])=>`<article class="entry"><div class="date">${localDate(date)}</div><div><h3>${t(title)}</h3><p>${t(desc)}</p></div></article>`).join("");
 }
 filters("filters",["All","Research","Computer Vision","Software","Systems"],"All",renderProjects);renderProjects();
 filters("journey-tabs",Object.keys(journey),"Education",renderJourney);renderJourney("Education");
