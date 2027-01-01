@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f5ef">
   <meta name="description" content="Koussay Jaballah — computer science student, AI researcher and software developer.">
   <title>Koussay Jaballah | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=20261231-2">
+  <link rel="stylesheet" href="style.css?v=20261231-certificates">
 </head>
 <body>
   <header class="header">
@@ -84,7 +84,7 @@
     </section>
     <section id="certificates" class="section journey-wrap"><div class="shell">
       <div class="eyebrow"><span class="index">04 /</span> CREDENTIALS</div><h2>Certificates<span class="period">.</span></h2>
-      <p class="certificate-intro">A collection of certifications and completed courses.</p>
+      <p class="certificate-intro">Certifications, course completions and supporting documents. Select a preview to view it larger.</p>
       <div class="filters" id="certificate-filters" aria-label="Filter certificates"></div>
       <div class="activity-grid" id="certificate-grid"></div>
     </div></section>
@@ -100,7 +100,16 @@
     </div></section>
   </main>
   <dialog id="detail"><div class="dialog-inner"><button id="close" class="icon-btn" aria-label="Close project details">×</button><div id="detail-content"></div></div></dialog>
+  <dialog id="certificate-dialog" aria-labelledby="certificate-dialog-title">
+    <div class="certificate-dialog-inner">
+      <button id="certificate-close" class="icon-btn" aria-label="Close certificate preview">×</button>
+      <h2 id="certificate-dialog-title"></h2>
+      <p id="certificate-dialog-meta"></p>
+      <img id="certificate-dialog-image" alt="">
+      <div class="certificate-dialog-actions"><a id="certificate-pdf" target="_blank" rel="noopener noreferrer">Open full PDF ↗</a><a id="certificate-download" download>Download PDF ↓</a></div>
+    </div>
+  </dialog>
   <script src="app.js"></script>
-  <script src="activities.js"></script>
+  <script src="activities.js?v=20261231-certificates"></script>
 </body>
 </html>

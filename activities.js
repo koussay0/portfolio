@@ -41,30 +41,50 @@ function renderActivities(category="All") {
 filters("activity-filters",["All","Technical clubs","Community service","Leadership & events","Entrepreneurship","Learning"],"All",renderActivities);
 renderActivities();
 
-// Certificate titles follow the available CV and certificate file labels.
+// Document files and preview images are hosted with the site.
 const certificates = [
-  ["OCI Generative AI Professional","Oracle","Professional certification",""],
-  ["AI Career Essentials","AIx Egypt","Professional certification",""],
-  ["Artificial Intelligence Certificate","Avila University and Carthage University","Course certificate","2024"],
-  ["Open Source Software Development Methods","Coursera","Course certificate",""],
-  ["Arduino Platform and C Programming","Coursera","Course certificate",""],
-  ["Introduction to IoT and Embedded Systems","Coursera","Course certificate",""],
-  ["Python Course","US Embassy","Course certificate",""],
-  ["One Million Arab Coders","","Course certificate",""],
-  ["IFit Iowa","","Course certificate",""],
-  ["African Voice","","Course certificate",""],
-  ["HP Funding Course","","Course certificate",""],
-  ["Aspire Leaders Program","Aspire Institute","Program completion","2024"]
+  ["OCI Generative AI Certified Professional","Oracle","Professional certification","2024 · Valid until Aug 2026","oracle-generative-ai"],
+  ["AI Career Essentials","AIx Egypt","Professional certification","",null],
+  ["Artificial Intelligence Certificate","Avila University and Carthage University","Course certificate","2024",null],
+  ["Open Source Software Development Methods","The Linux Foundation · Coursera","Course certificate","Jul 2020","open-source"],
+  ["The Arduino Platform and C Programming","University of California, Irvine · Coursera","Course certificate","Jul 2020","arduino-c"],
+  ["Introduction to IoT and Embedded Systems","University of California, Irvine · Coursera","Course certificate","Jun 2020","iot-embedded"],
+  ["Programming for Everybody: Getting Started with Python","American Corner Tunis","Course certificate","","python-embassy"],
+  ["Front End Development Track","One Million Arab Coders","Course certificate","Oct 2019","one-million-arab-coders"],
+  ["Innovation Fellows in Training","Iowa State University","Program completion","Jul 2021","ifit-iowa"],
+  ["African Voice Debate League","African Voice","Course certificate","2021","african-voice"],
+  ["Finding Funding","HP LIFE","Course certificate","","hp-funding"],
+  ["Aspire Leaders Program","Aspire Institute","Program completion","Apr 2024","aspire"],
+  ["C++ Summer Coding Camp","LynxCoder","Course certificate","","lynxcoder-cpp"],
+  ["Internship Attestation","Coworky","Experience document","2022","coworky"]
 ];
 function renderCertificates(category="All") {
   const grid=document.getElementById("certificate-grid");
   grid.innerHTML="";
-  certificates.filter(c=>category==="All"||c[2]===category).forEach(([title,issuer,type,year])=>{
+  certificates.filter(c=>category==="All"||c[2]===category).forEach(([title,issuer,type,year,file])=>{
     const card=document.createElement("article");
     card.className="activity-card certificate-card";
-    card.innerHTML=`<div class="certificate-icon" aria-hidden="true">✧</div><div class="card-meta">${type}${year?" · "+year:""}</div><h3>${title}</h3>${issuer?`<p>${issuer}</p>`:""}`;
+    const base=file?"assets/certificates/"+file:"";
+    card.innerHTML=`${file?`<button class="certificate-preview" type="button" aria-label="Enlarge ${title} document"><img loading="lazy" src="${base}.jpg" alt="Preview of ${title}"></button>`:`<div class="certificate-placeholder" aria-hidden="true">✧</div>`}
+      <div class="card-meta">${type}${year?" · "+year:""}</div><h3>${title}</h3><p>${issuer}</p>
+      ${file?`<button class="certificate-view" type="button">View document ↗</button>`:`<p class="certificate-unavailable">Preview not available</p>`}`;
+    if(file){
+      card.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>openCertificate(title,issuer,year,base)));
+    }
     grid.append(card);
   });
 }
-filters("certificate-filters",["All","Professional certification","Course certificate","Program completion"],"All",renderCertificates);
+function openCertificate(title,issuer,year,base){
+  document.getElementById("certificate-dialog-title").textContent=title;
+  document.getElementById("certificate-dialog-meta").textContent=[issuer,year].filter(Boolean).join(" · ");
+  const image=document.getElementById("certificate-dialog-image");
+  image.src=base+".jpg";image.alt="Preview of "+title;
+  document.getElementById("certificate-pdf").href=base+".pdf";
+  document.getElementById("certificate-download").href=base+".pdf";
+  document.getElementById("certificate-dialog").showModal();
+}
+const certificateDialog=document.getElementById("certificate-dialog");
+document.getElementById("certificate-close").onclick=()=>certificateDialog.close();
+certificateDialog.addEventListener("click",event=>{if(event.target===certificateDialog)certificateDialog.close()});
+filters("certificate-filters",["All","Professional certification","Course certificate","Program completion","Experience document"],"All",renderCertificates);
 renderCertificates();
