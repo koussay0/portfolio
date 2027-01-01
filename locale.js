@@ -74,6 +74,7 @@ const french = {
   "Completed training through Aspire Leaders, McKinsey Forward, USAM Innovate and the InnovAItion Lab program.":"Formations suivies auprès d’Aspire Leaders, McKinsey Forward, USAM Innovate et InnovAItion Lab."
 };
 Object.assign(french,{
+  "GitHub repository":"Dépôt GitHub",
   "Open full PDF ↗":"Ouvrir le PDF complet ↗","Download PDF ↓":"Télécharger le PDF ↓","Back to top ↑":"Retour en haut ↑",
   "Let's talk":"Parlons-en","Explore my work":"Découvrir mes projets","Download CV":"Télécharger le CV",
   "AUC Robotics · Line Follower":"AUC Robotics · Robot suiveur de ligne",

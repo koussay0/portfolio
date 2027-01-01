@@ -97,3 +97,6 @@ html[lang="fr"] nav{gap:clamp(10px,1.5vw,24px)}
 html[lang="fr"] .nav-actions{gap:8px}
 @media(min-width:651px) and (max-width:1050px){.nav{gap:12px}.brand-name small{letter-spacing:.5px}nav{gap:12px}.nav-contact{padding:12px}.nav-actions{gap:6px}}
 @media(max-width:650px){.nav-actions{gap:7px}.language-btn,.nav-actions .icon-btn{height:38px;min-width:38px;width:38px}}
+.project-title{border:0;background:transparent;padding:0;text-align:left;font:inherit;letter-spacing:inherit}
+.repo-link{align-self:flex-start;font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:24px;padding:8px 13px}
+.repo-link:hover{background:var(--ink);color:var(--paper)}

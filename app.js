@@ -9,6 +9,18 @@ const projects = [
   {name:"Clash of Clans Mini Game", category:"Software", tech:["C++","Qt Designer","StarUML"], summary:"A 2D mini game built with C++ and Qt Designer.", detail:"Designed the game structure with StarUML and implemented the 2D application using C++ and Qt Designer.", art:1},
   {name:"Hospital Management System", category:"Software", tech:["C++","Qt Designer","StarUML"], summary:"A hospital simulator for managing appointments and reservations.", detail:"Designed and developed a hospital management simulator with a Qt interface and a system model built in StarUML.", art:2}
 ];
+// Public repositories matched to the project descriptions.
+const projectRepositories = {
+  "Generalization in Reinforcement Learning":"Procgen-Policy-Generation-RL-ML",
+  "Files Organization System":"Files-Organization-System-TT",
+  "RISC-V Simulator":"Assembly-Risc-V-Simulator",
+  "Tomasulo Algorithm Simulator":"Tomasulo-Algorithm-Simulation",
+  "Clash of Clans Mini Game":"Project-Clash-Of-Clans",
+  "Hospital Management System":"Project-Hospital-Management-System"
+};
+function repositoryUrl(name){
+  return projectRepositories[name] ? "https://github.com/koussay0/"+projectRepositories[name] : null;
+}
 const journey = {
   Education:[
     ["2023 – 2027","American University in Cairo","BSc Computer Science, minor in Mathematics. Artificial Intelligence concentration. GPA 3.35/4.0."],
@@ -48,9 +60,10 @@ function renderProjects(category="All") {
   $("projects").innerHTML = "";
   projects.forEach((p,i)=>{
     if(category!=="All" && p.category!==category)return;
-    const card=document.createElement("button");card.className="card";
-    card.innerHTML=`<div class="card-art">${artwork(p.art)}<span class="card-number">P / ${String(i+1).padStart(2,"0")}</span></div><div class="card-body"><div class="card-meta">${t(p.category)}</div><h3>${t(p.name)}</h3><p>${t(p.summary)}</p><div class="card-foot"><span>${p.tech.slice(0,2).map(t).join(" · ")}</span><span>↗</span></div></div>`;
-    card.addEventListener("click",()=>openProject(i));$("projects").append(card);
+    const card=document.createElement("article");card.className="card";
+    const repo=repositoryUrl(p.name);
+    card.innerHTML=`<div class="card-art">${artwork(p.art)}<span class="card-number">P / ${String(i+1).padStart(2,"0")}</span></div><div class="card-body"><div class="card-meta">${t(p.category)}</div><h3><button class="project-title" type="button">${t(p.name)}</button></h3><p>${t(p.summary)}</p><div class="card-foot"><span>${p.tech.slice(0,2).map(t).join(" · ")}</span><span aria-hidden="true">↗</span></div>${repo?`<a class="repo-link" href="${repo}" target="_blank" rel="noopener noreferrer" aria-label="${t("GitHub repository")} · ${t(p.name)}">${t("GitHub repository")} ↗</a>`:""}</div>`;
+    card.addEventListener("click",event=>{if(!event.target.closest("a"))openProject(i)});$("projects").append(card);
   });
 }
 function filters(id,items,selected,callback) {
@@ -60,7 +73,8 @@ function filters(id,items,selected,callback) {
 }
 function openProject(i) {
   const p=projects[i];
-  $("detail-content").innerHTML=`<div class="card-meta">${t(p.category)} / ${t("PROJECT")} ${i+1}</div><h2>${t(p.name)}</h2><p>${t(p.detail)}</p><div class="tags">${p.tech.map(tech=>`<span class="tag">${t(tech)}</span>`).join("")}</div>${p.url?`<p><a class="secondary" href="${p.url}" target="_blank" rel="noopener noreferrer">${t("Visit project")} ↗</a></p>`:""}`;
+  const repo=repositoryUrl(p.name);
+  $("detail-content").innerHTML=`<div class="card-meta">${t(p.category)} / ${t("PROJECT")} ${i+1}</div><h2>${t(p.name)}</h2><p>${t(p.detail)}</p><div class="tags">${p.tech.map(tech=>`<span class="tag">${t(tech)}</span>`).join("")}</div>${repo?`<p><a class="secondary" href="${repo}" target="_blank" rel="noopener noreferrer">${t("GitHub repository")} ↗</a></p>`:""}${p.url?`<p><a class="secondary" href="${p.url}" target="_blank" rel="noopener noreferrer">${t("Visit project")} ↗</a></p>`:""}`;
   $("detail").showModal();
 }
 $("close").onclick=()=>$("detail").close();
